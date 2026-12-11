@@ -1,0 +1,1244 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MACA MULTISPORTS | Empowering You To Conquer Triathlon</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Montserrat (Geometric Bold Headings) & Inter (Clean Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Montserrat', 'sans-serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        maca: {
+                            black: '#080A0C',
+                            dark: '#0E1217',
+                            cyan: '#00A8E8',
+                            cyanDark: '#0088C2',
+                            light: '#F4F6F8',
+                            grayText: '#525C68',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #080A0C;
+            color: #FFFFFF;
+            overflow-x: hidden;
+        }
+
+        /* Signature Hollow Cyan Outline Text (Matches RPG Coaching reference) */
+        .text-outline-cyan {
+            color: transparent;
+            -webkit-text-stroke: 1.5px #00A8E8;
+        }
+
+        /* Shallow V-Cut Section Dividers */
+        .v-cut-bottom {
+            clip-path: polygon(0 0, 100% 0, 100% 94%, 50% 100%, 0 94%);
+        }
+
+        .v-cut-top {
+            clip-path: polygon(0 0, 50% 5%, 100% 0, 100% 100%, 0 100%);
+        }
+
+        /* Custom subtle scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #080A0C;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #00A8E8;
+        }
+
+        /* Checklist custom state */
+        .gear-check:checked + .check-box {
+            background-color: #00A8E8;
+            border-color: #00A8E8;
+        }
+        .gear-check:checked + .check-box svg {
+            opacity: 1;
+        }
+        .gear-check:checked ~ .check-label {
+            text-decoration: line-through;
+            color: #94A3B8;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-maca-cyan selection:text-black">
+
+    <!-- ==================== 1. FULL-BLEED HERO & CENTERED TOP NAV ==================== -->
+    <section id="home" class="relative min-h-[88vh] flex flex-col justify-between bg-maca-black overflow-hidden">
+        <!-- PHOTO 1 OF 5 (USED ONLY ONCE): Sunrise wetsuit lineup -->
+        <img src="pic5.jpg"
+             alt="Triathletes lined up on the beach at sunrise before swim start"
+             onerror="this.style.display='none'"
+             class="absolute inset-0 w-full h-full object-cover object-center opacity-55 scale-105">
+        <!-- Atmospheric Dark Teal/Navy/Black Gradient Overlay -->
+        <div class="absolute inset-0 bg-gradient-to-b from-[#04131D]/85 via-[#061824]/65 to-[#080A0C]"></div>
+
+        <!-- Centered Top Navigation (RPG Reference Layout) -->
+        <header class="relative z-20 pt-6 pb-4 px-4 sm:px-8 max-w-7xl mx-auto w-full">
+            <div class="flex items-center justify-between">
+                <!-- Top-Left Circular Cyan Social Icons -->
+                <div class="hidden md:flex items-center gap-2.5">
+                    <a href="#guides-hub" aria-label="Swim Guides" class="w-7 h-7 rounded-full bg-maca-cyan text-maca-black flex items-center justify-center text-xs hover:bg-white transition-colors">
+                        <i class="fa-solid fa-person-swimming"></i>
+                    </a>
+                    <a href="#guides-hub" aria-label="Bike Guides" class="w-7 h-7 rounded-full bg-maca-cyan text-maca-black flex items-center justify-center text-xs hover:bg-white transition-colors">
+                        <i class="fa-solid fa-person-biking"></i>
+                    </a>
+                    <a href="#guides-hub" aria-label="Run Guides" class="w-7 h-7 rounded-full bg-maca-cyan text-maca-black flex items-center justify-center text-xs hover:bg-white transition-colors">
+                        <i class="fa-solid fa-person-running"></i>
+                    </a>
+                </div>
+
+                <!-- Centered MACA MULTISPORTS Wordmark + Cyan Play Triangle Badge -->
+                <a href="#home" class="mx-auto flex items-center gap-2.5 group">
+                    <span class="font-display font-black text-2xl sm:text-3xl tracking-tight uppercase text-white">
+                        MACA <span class="text-maca-cyan">MULTISPORTS</span>
+                    </span>
+                    <span class="w-7 h-7 bg-maca-cyan flex items-center justify-center text-white group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-play text-xs ml-0.5"></i>
+                    </span>
+                </a>
+
+                <!-- Right Mobile Menu Trigger / Quick Fuel Tool Shortcut -->
+                <div class="flex items-center gap-3">
+                    <a href="#training-plan" class="hidden md:inline-block text-[11px] font-display font-bold uppercase tracking-widest text-maca-cyan hover:text-white transition-colors">
+                        Fuel Calculator <i class="fa-solid fa-caret-right ml-1"></i>
+                    </a>
+                    <button id="mobile-nav-toggle" aria-label="Open Navigation" class="md:hidden text-white p-2 border border-white/20">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Centered Single-Row Uppercase Nav Menu -->
+            <nav class="hidden md:flex items-center justify-center gap-7 lg:gap-9 mt-5 pt-3 border-t border-white/10 text-[11px] font-display font-bold uppercase tracking-[0.16em] text-slate-200">
+                <a href="#home" class="text-maca-cyan">Home</a>
+                <a href="#what-is-triathlon" class="hover:text-maca-cyan transition-colors">What Is Triathlon</a>
+                <a href="#lifestyle-strip" class="hover:text-maca-cyan transition-colors">The Lifestyle</a>
+                <a href="#journey-enter" class="hover:text-maca-cyan transition-colors">How To Enter</a>
+                <a href="#gear-vault" class="hover:text-maca-cyan transition-colors">Gear & Equipment</a>
+                <a href="#training-plan" class="hover:text-maca-cyan transition-colors">Training Plan</a>
+                <a href="#guides-checklist" class="hover:text-maca-cyan transition-colors">Nutrition & Checklist</a>
+            </nav>
+
+            <!-- Mobile Dropdown Menu -->
+            <div id="mobile-nav-drawer" class="hidden md:hidden mt-4 bg-maca-black/95 border border-maca-cyan/40 p-5 space-y-3 text-xs font-display font-bold uppercase tracking-widest">
+                <a href="#what-is-triathlon" class="mobile-nav-link block py-1.5 text-white hover:text-maca-cyan">What Is Triathlon</a>
+                <a href="#lifestyle-strip" class="mobile-nav-link block py-1.5 text-white hover:text-maca-cyan">What People Do With It</a>
+                <a href="#journey-enter" class="mobile-nav-link block py-1.5 text-white hover:text-maca-cyan">How To Enter Your First Race</a>
+                <a href="#gear-vault" class="mobile-nav-link block py-1.5 text-white hover:text-maca-cyan">Bikes, Shoes, Swim & Equipment</a>
+                <a href="#training-plan" class="mobile-nav-link block py-1.5 text-white hover:text-maca-cyan">First-Timer Training Plan & Fuel Calc</a>
+                <a href="#guides-checklist" class="mobile-nav-link block py-1.5 text-white hover:text-maca-cyan">Nutrition, Relief & Race Checklist</a>
+            </div>
+        </header>
+
+        <!-- Center Hero Focal Statement -->
+        <div class="relative z-10 max-w-4xl mx-auto px-4 text-center my-auto py-16">
+            <p class="font-display font-bold text-xs sm:text-sm uppercase tracking-[0.28em] text-maca-cyan mb-4">
+                Swim &bull; Bike &bull; Run &bull; Conquer
+            </p>
+            <h1 class="font-display font-black text-4xl sm:text-6xl lg:text-[64px] uppercase tracking-tight leading-[1.02] text-white">
+                EMPOWERING YOU TO<br>
+                <span class="text-maca-cyan">CONQUER TRIATHLON.</span>
+            </h1>
+            <p class="text-slate-200 text-sm sm:text-base max-w-xl mx-auto mt-5 leading-relaxed font-normal">
+                Your complete endurance blueprint for nutrition, relief exercises, bikes, shoes, swim gear, and step-by-step training for your first finish line.
+            </p>
+            <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
+                <a href="#what-is-triathlon" class="px-7 py-3.5 bg-maca-cyan hover:bg-maca-cyanDark text-maca-black font-display font-extrabold text-xs uppercase tracking-[0.18em] transition-colors">
+                    Start Exploring
+                </a>
+                <a href="#training-plan" class="px-7 py-3.5 border border-maca-cyan text-white hover:bg-maca-cyan hover:text-maca-black font-display font-extrabold text-xs uppercase tracking-[0.18em] transition-colors">
+                    First-Race Training Plan
+                </a>
+            </div>
+        </div>
+
+        <!-- Subtle Bottom Scroll Indicator -->
+        <div class="relative z-10 pb-6 text-center">
+            <a href="#what-is-triathlon" aria-label="Scroll Down" class="inline-flex flex-col items-center text-white/60 hover:text-maca-cyan transition-colors">
+                <span class="text-[10px] font-display uppercase tracking-[0.25em] mb-1">Scroll</span>
+                <i class="fa-solid fa-chevron-down text-xs"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- ==================== 2. ASYMMETRIC SPLIT SECTION: "WHAT IS TRIATHLON." ==================== -->
+    <section id="what-is-triathlon" class="bg-maca-black border-t border-white/10">
+        <div class="grid lg:grid-cols-12 items-stretch">
+            <!-- Left 60% Pure Black Content Column -->
+            <div class="lg:col-span-7 px-6 sm:px-12 lg:px-20 py-16 lg:py-24 flex flex-col justify-center">
+                <div class="max-w-xl">
+                    <h2 class="font-display font-black text-3xl sm:text-5xl uppercase tracking-tight leading-[1.05] text-white">
+                        WHAT IS<br>
+                        <span class="text-maca-cyan">TRIATHLON.</span>
+                    </h2>
+
+                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed mt-6">
+                        Triathlon is the ultimate three-in-one endurance sport combining <strong class="text-white">Swimming, Cycling, and Running</strong> back-to-back against a single continuous race clock. Between legs, athletes sprint through <strong class="text-maca-cyan">Transition Zones (T1 &amp; T2)</strong>—the "fourth discipline"—switching from wetsuit to bike, and from saddle to running shoes.
+                    </p>
+
+                    <!-- Interactive Race Distance Switcher -->
+                    <div class="mt-8 pt-6 border-t border-white/10">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="font-display font-bold text-[11px] uppercase tracking-[0.2em] text-maca-cyan">
+                                Interactive Distance Breakdown
+                            </span>
+                            <span id="dist-badge-label" class="text-[11px] font-display font-bold uppercase text-slate-400">
+                                Best For First-Timers
+                            </span>
+                        </div>
+
+                        <!-- Distance Selector Tabs -->
+                        <div class="grid grid-cols-4 gap-2 mb-5">
+                            <button data-dist="sprint" class="dist-btn active bg-maca-cyan text-maca-black font-display font-extrabold text-xs uppercase py-2.5 tracking-wider transition-colors">
+                                Sprint
+                            </button>
+                            <button data-dist="olympic" class="dist-btn bg-white/5 text-slate-300 hover:text-white border border-white/15 font-display font-bold text-xs uppercase py-2.5 tracking-wider transition-colors">
+                                Olympic
+                            </button>
+                            <button data-dist="half" class="dist-btn bg-white/5 text-slate-300 hover:text-white border border-white/15 font-display font-bold text-xs uppercase py-2.5 tracking-wider transition-colors">
+                                70.3 Half
+                            </button>
+                            <button data-dist="full" class="dist-btn bg-white/5 text-slate-300 hover:text-white border border-white/15 font-display font-bold text-xs uppercase py-2.5 tracking-wider transition-colors">
+                                140.6 Full
+                            </button>
+                        </div>
+
+                        <!-- Metrics Display -->
+                        <div class="grid grid-cols-3 gap-3 bg-maca-dark border border-white/10 p-4">
+                            <div>
+                                <span class="text-[10px] font-display font-bold uppercase tracking-widest text-maca-cyan block">01. Swim</span>
+                                <span id="metric-swim" class="font-display font-black text-xl sm:text-2xl text-white">750 M</span>
+                            </div>
+                            <div class="border-x border-white/10 px-3">
+                                <span class="text-[10px] font-display font-bold uppercase tracking-widest text-maca-cyan block">02. Bike</span>
+                                <span id="metric-bike" class="font-display font-black text-xl sm:text-2xl text-white">20 KM</span>
+                            </div>
+                            <div>
+                                <span class="text-[10px] font-display font-bold uppercase tracking-widest text-maca-cyan block">03. Run</span>
+                                <span id="metric-run" class="font-display font-black text-xl sm:text-2xl text-white">5 KM</span>
+                            </div>
+                        </div>
+
+                        <p id="metric-desc" class="text-xs text-slate-400 mt-3 leading-relaxed">
+                            <strong class="text-white">Sprint Distance (1h 10m – 1h 45m):</strong> Fast, approachable, and achievable in 8 weeks. Any roadworthy bicycle works—no aero gear needed.
+                        </p>
+                    </div>
+
+                    <div class="mt-8">
+                        <a href="#journey-enter" class="inline-block border border-maca-cyan text-maca-cyan hover:bg-maca-cyan hover:text-maca-black font-display font-bold text-xs uppercase tracking-[0.18em] px-6 py-3 transition-colors">
+                            How To Enter Your First Race
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right 40% Flush Vertical Photo Column with Double Cyan Wireframe Play Triangles -->
+            <div class="lg:col-span-5 relative min-h-[420px] lg:min-h-[600px] bg-maca-dark overflow-visible">
+                <!-- PHOTO 2 OF 5 (USED ONLY ONCE): Neon-shoe runner in motion -->
+                <img src="pic2.jpg"
+                     alt="Triathlete running at speed in neon racing shoes"
+                     onerror="this.style.display='none'"
+                     class="w-full h-full object-cover object-center">
+                <div class="absolute inset-0 bg-gradient-to-t from-maca-black/60 via-transparent to-maca-black/20"></div>
+
+                <!-- Signature Double Cyan Wireframe Triangles Overlapping Bottom-Left Edge (Matches Reference) -->
+                <svg class="hidden sm:block absolute -left-14 bottom-12 w-36 h-36 pointer-events-none z-20" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <polygon points="15,15 105,65 15,115" stroke="#00A8E8" stroke-width="1.8" fill="none"/>
+                    <polygon points="40,30 130,80 40,130" stroke="#00A8E8" stroke-width="1.2" stroke-opacity="0.65" fill="none"/>
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. 3-PANEL EDGE-TO-EDGE DISCIPLINE & LIFESTYLE PHOTO STRIP ==================== -->
+    <section id="lifestyle-strip" class="bg-maca-black">
+        <div class="grid grid-cols-1 md:grid-cols-3">
+            <!-- Panel 1: Open Water Swim -->
+            <div class="relative h-80 sm:h-96 group overflow-hidden border-b md:border-b-0 md:border-r border-white/10">
+                <!-- PHOTO 3 OF 5 (USED ONLY ONCE): Open-water green-cap swimmers -->
+                <img src="pic4.jpg"
+                     alt="Open water triathletes swimming in green swim caps"
+                     onerror="this.style.display='none'"
+                     class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
+                <div class="absolute inset-0 bg-gradient-to-t from-maca-black via-maca-black/35 to-transparent"></div>
+                <div class="absolute bottom-0 inset-x-0 p-6">
+                    <span class="inline-block bg-maca-cyan text-maca-black font-display font-extrabold text-[10px] uppercase tracking-widest px-2.5 py-1 mb-2">
+                        01 / Open Water Swim
+                    </span>
+                    <h3 class="font-display font-black text-xl uppercase text-white">Sunrise Swim Pods</h3>
+                    <p class="text-xs text-slate-300 mt-1 leading-relaxed">
+                        Triathletes gather in morning open-water groups to master buoy sighting, drafting, and calm breathing.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Panel 2: Endurance Bike -->
+            <div class="relative h-80 sm:h-96 group overflow-hidden border-b md:border-b-0 md:border-r border-white/10">
+                <!-- PHOTO 4 OF 5 (USED ONLY ONCE): Side-by-side road cyclists -->
+                <img src="pic3.jpg"
+                     alt="Two endurance cyclists riding side by side under clear blue sky"
+                     onerror="this.style.display='none'"
+                     class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
+                <div class="absolute inset-0 bg-gradient-to-t from-maca-black via-maca-black/35 to-transparent"></div>
+                <div class="absolute bottom-0 inset-x-0 p-6">
+                    <span class="inline-block bg-maca-cyan text-maca-black font-display font-extrabold text-[10px] uppercase tracking-widest px-2.5 py-1 mb-2">
+                        02 / Endurance Bike
+                    </span>
+                    <h3 class="font-display font-black text-xl uppercase text-white">Miles &amp; Raceday Travel</h3>
+                    <p class="text-xs text-slate-300 mt-1 leading-relaxed">
+                        Weekend group rides, charity relays, and destination "raceday vacations" turn fitness into a lifelong adventure.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Panel 3: Aero Speed & Transitions -->
+            <div class="relative h-80 sm:h-96 group overflow-hidden">
+                <!-- PHOTO 5 OF 5 (USED ONLY ONCE): High-speed aero TT cyclist motion pan -->
+                <img src="Triathlon fit.jpg"
+                     alt="Aero time-trial triathlete cycling at race speed"
+                     onerror="this.style.display='none'"
+                     class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
+                <div class="absolute inset-0 bg-gradient-to-t from-maca-black via-maca-black/35 to-transparent"></div>
+                <div class="absolute bottom-0 inset-x-0 p-6">
+                    <span class="inline-block bg-maca-cyan text-maca-black font-display font-extrabold text-[10px] uppercase tracking-widest px-2.5 py-1 mb-2">
+                        03 / Aero &amp; Transitions
+                    </span>
+                    <h3 class="font-display font-black text-xl uppercase text-white">Chasing Personal Records</h3>
+                    <p class="text-xs text-slate-300 mt-1 leading-relaxed">
+                        From shaving 20 seconds in T1 to dialing aero wattage, athletes compete against their own limits.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 4. DARK SECTION: WHAT PEOPLE DO & HOW TO ENTER (RPG STYLE) ==================== -->
+    <section id="journey-enter" class="relative bg-maca-black py-20 lg:py-28 border-t border-white/10 overflow-hidden">
+        <!-- Bottom-Right Cyan Wireframe Triangles -->
+        <svg class="hidden md:block absolute -right-10 bottom-12 w-44 h-44 pointer-events-none opacity-80" viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="140,20 30,80 140,140" stroke="#00A8E8" stroke-width="1.5" fill="none"/>
+            <polygon points="120,40 10,100 120,160" stroke="#00A8E8" stroke-width="1" stroke-opacity="0.5" fill="none"/>
+        </svg>
+
+        <div class="max-w-6xl mx-auto px-6 sm:px-10 relative z-10">
+            <!-- Centered Title Header -->
+            <div class="text-center mb-16">
+                <h2 class="font-display font-black text-3xl sm:text-5xl uppercase tracking-tight text-white">
+                    MACA <span class="text-maca-cyan">MULTISPORTS.</span>
+                </h2>
+                <p class="font-display font-bold text-[11px] uppercase tracking-[0.28em] text-slate-400 mt-2">
+                    What People Do With Triathlon &amp; How To Enter Your First Race
+                </p>
+            </div>
+
+            <!-- Two-Column Layout matching reference -->
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <!-- Left Column: Large Hollow Cyan Outline Typography -->
+                <div class="lg:col-span-5 select-none">
+                    <div class="font-display font-black text-5xl sm:text-6xl uppercase leading-[1.05] tracking-tight text-outline-cyan">
+                        SWIM.<br>
+                        BIKE.<br>
+                        RUN.<br>
+                        BELONG.
+                    </div>
+                    <p class="text-xs text-slate-400 mt-5 max-w-xs leading-relaxed">
+                        Triathlon is more than a single race—it's a balanced, injury-resilient lifestyle that builds aerobic stamina, mental grit, and community camaraderie.
+                    </p>
+                </div>
+
+                <!-- Right Column: Minimalist Cyan Line-Icons + Uppercase Titles Stack -->
+                <div class="lg:col-span-7 space-y-7">
+                    <!-- Item 1: Lifestyle -->
+                    <div class="flex items-start gap-5">
+                        <div class="w-11 h-11 shrink-0 border border-maca-cyan/50 flex items-center justify-center text-maca-cyan text-lg">
+                            <i class="fa-solid fa-heart-pulse"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-display font-extrabold text-sm uppercase tracking-wider text-white">
+                                What People Do: Cross-Training, Clubs &amp; Destination Races
+                            </h3>
+                            <p class="text-xs sm:text-sm text-slate-400 mt-1 leading-relaxed">
+                                Athletes use triathlon to prevent single-sport overuse injuries, join local morning swim/ride crews, race 3-person team relays, and travel to iconic coastal courses worldwide.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Item 2: Step 1 to Enter -->
+                    <div class="flex items-start gap-5">
+                        <div class="w-11 h-11 shrink-0 border border-maca-cyan/50 flex items-center justify-center text-maca-cyan text-lg">
+                            <i class="fa-solid fa-flag-checkered"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-display font-extrabold text-sm uppercase tracking-wider text-white">
+                                Step 01 To Enter: Choose A Local Sprint &amp; Register
+                            </h3>
+                            <p class="text-xs sm:text-sm text-slate-400 mt-1 leading-relaxed">
+                                Pick a beginner-friendly Sprint race (750m swim, 20km bike, 5km run) 8–12 weeks away. Sign up online and add an inexpensive One-Day Race License during registration.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Item 3: Step 2 to Enter -->
+                    <div class="flex items-start gap-5">
+                        <div class="w-11 h-11 shrink-0 border border-maca-cyan/50 flex items-center justify-center text-maca-cyan text-lg">
+                            <i class="fa-solid fa-stopwatch"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-display font-extrabold text-sm uppercase tracking-wider text-white">
+                                Step 02 To Enter: Train "Bricks" &amp; Packet Pickup
+                            </h3>
+                            <p class="text-xs sm:text-sm text-slate-400 mt-1 leading-relaxed">
+                                Practice running 10 minutes right after biking ("brick workouts") so your legs adapt. Collect your timing chip and race stickers the day before, and rack your bike 90 minutes pre-start.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="pt-2 pl-16">
+                        <a href="#training-plan" class="inline-block border border-white/60 hover:border-maca-cyan hover:bg-maca-cyan hover:text-maca-black text-white font-display font-bold text-xs uppercase tracking-[0.18em] px-7 py-3 transition-colors">
+                            View First-Race Training Plan
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 5. 6-CARD GEAR & GUIDES SHOWCASE (CYAN NAMEPLATES + SHALLOW V-CUT) ==================== -->
+    <section id="gear-vault" class="bg-maca-black pt-8 pb-24 v-cut-bottom border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-6 sm:px-10">
+            <!-- Section Intro Copy -->
+            <div class="max-w-2xl mx-auto text-center mb-14">
+                <span class="font-display font-bold text-[11px] uppercase tracking-[0.25em] text-maca-cyan">
+                    Complete Equipment &amp; Knowledge Vault
+                </span>
+                <h2 class="font-display font-black text-3xl sm:text-5xl uppercase tracking-tight text-white mt-2">
+                    ESSENTIAL <span class="text-maca-cyan">GUIDES &amp; GEAR.</span>
+                </h2>
+                <p class="text-xs sm:text-sm text-slate-400 mt-3 leading-relaxed">
+                    Select any category below to inspect detailed Maca Multisports guides covering Nutrition, Relief Exercises, Bikes, Shoes, Swim Gear, and Race-Day Equipment.
+                </p>
+            </div>
+
+            <!-- 6 Interactive Cards with Signature Solid Cyan Bottom Nameplates -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-5">
+                <!-- Card 1: Nutrition -->
+                <button data-guide="nutrition" class="guide-card-btn group text-left bg-[#12161D] border border-white/15 hover:border-maca-cyan transition-all flex flex-col justify-between overflow-hidden">
+                    <div class="p-6 pt-8 pb-6 flex flex-col items-center text-center flex-1 justify-center">
+                        <div class="w-16 h-16 rounded-full bg-white/5 border border-white/15 flex items-center justify-center text-white text-2xl mb-4 grayscale group-hover:grayscale-0 group-hover:text-maca-cyan transition-all">
+                            <i class="fa-solid fa-bolt"></i>
+                        </div>
+                        <p class="text-[11px] text-slate-400 leading-snug">
+                            Carb loading, 60g/hr bike fueling &amp; sodium balance.
+                        </p>
+                    </div>
+                    <div class="bg-maca-cyan group-hover:bg-white transition-colors px-4 py-3 flex items-center justify-between">
+                        <div>
+                            <span class="font-display font-black text-xs uppercase tracking-wider text-white group-hover:text-maca-black block">Nutrition</span>
+                            <span class="font-display font-bold text-[9px] uppercase tracking-widest text-maca-black/80 block">Fueling Guide</span>
+                        </div>
+                        <span class="text-white group-hover:text-maca-black font-bold text-sm">+</span>
+                    </div>
+                </button>
+
+                <!-- Card 2: Relief Exercises -->
+                <button data-guide="relief" class="guide-card-btn group text-left bg-[#12161D] border border-white/15 hover:border-maca-cyan transition-all flex flex-col justify-between overflow-hidden">
+                    <div class="p-6 pt-8 pb-6 flex flex-col items-center text-center flex-1 justify-center">
+                        <div class="w-16 h-16 rounded-full bg-white/5 border border-white/15 flex items-center justify-center text-white text-2xl mb-4 grayscale group-hover:grayscale-0 group-hover:text-maca-cyan transition-all">
+                            <i class="fa-solid fa-spa"></i>
+                        </div>
+                        <p class="text-[11px] text-slate-400 leading-snug">
+                            Hip flexor mobility, thoracic drills &amp; calf recovery.
+                        </p>
+                    </div>
+                    <div class="bg-maca-cyan group-hover:bg-white transition-colors px-4 py-3 flex items-center justify-between">
+                        <div>
+                            <span class="font-display font-black text-xs uppercase tracking-wider text-white group-hover:text-maca-black block">Relief Drills</span>
+                            <span class="font-display font-bold text-[9px] uppercase tracking-widest text-maca-black/80 block">Recovery Guide</span>
+                        </div>
+                        <span class="text-white group-hover:text-maca-black font-bold text-sm">+</span>
+                    </div>
+                </button>
+
+                <!-- Card 3: Bikes -->
+                <button data-guide="bikes" class="guide-card-btn group text-left bg-[#12161D] border border-white/15 hover:border-maca-cyan transition-all flex flex-col justify-between overflow-hidden">
+                    <div class="p-6 pt-8 pb-6 flex flex-col items-center text-center flex-1 justify-center">
+                        <div class="w-16 h-16 rounded-full bg-white/5 border border-white/15 flex items-center justify-center text-white text-2xl mb-4 grayscale group-hover:grayscale-0 group-hover:text-maca-cyan transition-all">
+                            <i class="fa-solid fa-bicycle"></i>
+                        </div>
+                        <p class="text-[11px] text-slate-400 leading-snug">
+                            Road vs. TT bikes, clip-on aero bars &amp; flat repair kits.
+                        </p>
+                    </div>
+                    <div class="bg-maca-cyan group-hover:bg-white transition-colors px-4 py-3 flex items-center justify-between">
+                        <div>
+                            <span class="font-display font-black text-xs uppercase tracking-wider text-white group-hover:text-maca-black block">Bikes</span>
+                            <span class="font-display font-bold text-[9px] uppercase tracking-widest text-maca-black/80 block">Aero &amp; Fit</span>
+                        </div>
+                        <span class="text-white group-hover:text-maca-black font-bold text-sm">+</span>
+                    </div>
+                </button>
+
+                <!-- Card 4: Shoes -->
+                <button data-guide="shoes" class="guide-card-btn group text-left bg-[#12161D] border border-white/15 hover:border-maca-cyan transition-all flex flex-col justify-between overflow-hidden">
+                    <div class="p-6 pt-8 pb-6 flex flex-col items-center text-center flex-1 justify-center">
+                        <div class="w-16 h-16 rounded-full bg-white/5 border border-white/15 flex items-center justify-center text-white text-2xl mb-4 grayscale group-hover:grayscale-0 group-hover:text-maca-cyan transition-all">
+                            <i class="fa-solid fa-shoe-prints"></i>
+                        </div>
+                        <p class="text-[11px] text-slate-400 leading-snug">
+                            Elastic speed laces, drainage uppers &amp; tri cycling shoes.
+                        </p>
+                    </div>
+                    <div class="bg-maca-cyan group-hover:bg-white transition-colors px-4 py-3 flex items-center justify-between">
+                        <div>
+                            <span class="font-display font-black text-xs uppercase tracking-wider text-white group-hover:text-maca-black block">Shoes</span>
+                            <span class="font-display font-bold text-[9px] uppercase tracking-widest text-maca-black/80 block">T1 &amp; T2 Speed</span>
+                        </div>
+                        <span class="text-white group-hover:text-maca-black font-bold text-sm">+</span>
+                    </div>
+                </button>
+
+                <!-- Card 5: Swim Gear -->
+                <button data-guide="swim" class="guide-card-btn group text-left bg-[#12161D] border border-white/15 hover:border-maca-cyan transition-all flex flex-col justify-between overflow-hidden">
+                    <div class="p-6 pt-8 pb-6 flex flex-col items-center text-center flex-1 justify-center">
+                        <div class="w-16 h-16 rounded-full bg-white/5 border border-white/15 flex items-center justify-center text-white text-2xl mb-4 grayscale group-hover:grayscale-0 group-hover:text-maca-cyan transition-all">
+                            <i class="fa-solid fa-person-swimming"></i>
+                        </div>
+                        <p class="text-[11px] text-slate-400 leading-snug">
+                            Neoprene wetsuits, polarized goggles &amp; tow buoys.
+                        </p>
+                    </div>
+                    <div class="bg-maca-cyan group-hover:bg-white transition-colors px-4 py-3 flex items-center justify-between">
+                        <div>
+                            <span class="font-display font-black text-xs uppercase tracking-wider text-white group-hover:text-maca-black block">Swim Gear</span>
+                            <span class="font-display font-bold text-[9px] uppercase tracking-widest text-maca-black/80 block">Open Water</span>
+                        </div>
+                        <span class="text-white group-hover:text-maca-black font-bold text-sm">+</span>
+                    </div>
+                </button>
+
+                <!-- Card 6: Equipment -->
+                <button data-guide="equipment" class="guide-card-btn group text-left bg-[#12161D] border border-white/15 hover:border-maca-cyan transition-all flex flex-col justify-between overflow-hidden">
+                    <div class="p-6 pt-8 pb-6 flex flex-col items-center text-center flex-1 justify-center">
+                        <div class="w-16 h-16 rounded-full bg-white/5 border border-white/15 flex items-center justify-center text-white text-2xl mb-4 grayscale group-hover:grayscale-0 group-hover:text-maca-cyan transition-all">
+                            <i class="fa-solid fa-toolbox"></i>
+                        </div>
+                        <p class="text-[11px] text-slate-400 leading-snug">
+                            Tri-suits, elastic race belts, helmets &amp; GPS watches.
+                        </p>
+                    </div>
+                    <div class="bg-maca-cyan group-hover:bg-white transition-colors px-4 py-3 flex items-center justify-between">
+                        <div>
+                            <span class="font-display font-black text-xs uppercase tracking-wider text-white group-hover:text-maca-black block">Equipment</span>
+                            <span class="font-display font-bold text-[9px] uppercase tracking-widest text-maca-black/80 block">Race Essentials</span>
+                        </div>
+                        <span class="text-white group-hover:text-maca-black font-bold text-sm">+</span>
+                    </div>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 6. CYAN TICKER BAR + DARK TRAINING PLAN & FUEL CALCULATOR ==================== -->
+    <div class="bg-maca-cyan py-3 px-4 overflow-hidden">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-6 sm:gap-12 text-maca-black font-display font-extrabold text-[11px] uppercase tracking-[0.2em]">
+            <span>8-Week Sprint Plan</span>
+            <i class="fa-solid fa-play text-[9px]"></i>
+            <span>12-Week Olympic Plan</span>
+            <i class="fa-solid fa-play text-[9px]"></i>
+            <span>Brick Workouts</span>
+            <i class="fa-solid fa-play text-[9px]"></i>
+            <span>Race Day Fueling</span>
+        </div>
+    </div>
+
+    <section id="training-plan" class="bg-[#0B0F14] py-20 lg:py-24 border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-6 sm:px-10">
+            <div class="grid lg:grid-cols-12 gap-10 items-start mb-12">
+                <div class="lg:col-span-6">
+                    <h2 class="font-display font-black text-3xl sm:text-5xl uppercase tracking-tight leading-[1.05] text-white">
+                        A STRUCTURED PATH TO YOUR <span class="text-maca-cyan">FIRST FINISH LINE.</span>
+                    </h2>
+                    <p class="text-xs sm:text-sm text-slate-300 mt-4 leading-relaxed max-w-lg">
+                        Choose the training schedule that aligns with your goal distance. Every week balances Swim, Bike, Run, Brick transitions, and Relief Mobility so you arrive at the start line injury-free.
+                    </p>
+
+                    <!-- Plan Selector Controls -->
+                    <div class="flex flex-wrap items-center gap-3 mt-6">
+                        <button id="select-sprint-plan" class="plan-switch-btn bg-maca-cyan text-maca-black font-display font-extrabold text-xs uppercase tracking-wider px-5 py-3 transition-colors">
+                            8-Week Beginner Sprint
+                        </button>
+                        <button id="select-olympic-plan" class="plan-switch-btn bg-white/5 text-white border border-white/20 hover:border-maca-cyan font-display font-bold text-xs uppercase tracking-wider px-5 py-3 transition-colors">
+                            12-Week Olympic Build
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Interactive Race Fueling & Hydration Calculator Panel -->
+                <div class="lg:col-span-6 bg-maca-black border border-maca-cyan/40 p-6">
+                    <div class="flex items-center justify-between border-b border-white/10 pb-3 mb-4">
+                        <span class="font-display font-extrabold text-xs uppercase tracking-[0.18em] text-maca-cyan">
+                            <i class="fa-solid fa-bolt mr-1.5"></i> Race Fueling &amp; Hydration Calculator
+                        </span>
+                        <span class="text-[10px] font-display uppercase text-slate-400">Live Telemetry</span>
+                    </div>
+                    <div class="grid sm:grid-cols-2 gap-4 mb-4">
+                        <div>
+                            <label for="race-duration-input" class="block text-[10px] font-display font-bold uppercase tracking-widest text-slate-400 mb-1">
+                                Target Race Time (Hours)
+                            </label>
+                            <input id="race-duration-input" type="number" min="0.5" max="17" step="0.5" value="1.5"
+                                   class="w-full bg-[#12161D] border border-white/20 px-3 py-2 text-sm font-bold text-white focus:outline-none focus:border-maca-cyan">
+                        </div>
+                        <div>
+                            <label for="heat-level-select" class="block text-[10px] font-display font-bold uppercase tracking-widest text-slate-400 mb-1">
+                                Weather / Sweat Rate
+                            </label>
+                            <select id="heat-level-select"
+                                    class="w-full bg-[#12161D] border border-white/20 px-3 py-2 text-sm font-bold text-white focus:outline-none focus:border-maca-cyan">
+                                <option value="500">Cool Conditions (500ml/hr)</option>
+                                <option value="700" selected>Moderate / Warm (700ml/hr)</option>
+                                <option value="900">Hot &amp; Humid (900ml/hr)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4 bg-[#12161D] p-4 border border-white/10">
+                        <div>
+                            <span class="text-[10px] font-display font-bold uppercase tracking-widest text-slate-400 block">Total Carbs Needed</span>
+                            <span id="output-carbs" class="font-display font-black text-xl text-maca-cyan">68g – 98g</span>
+                        </div>
+                        <div>
+                            <span class="text-[10px] font-display font-bold uppercase tracking-widest text-slate-400 block">Total Fluids Needed</span>
+                            <span id="output-fluids" class="font-display font-black text-xl text-white">1,050 ml</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Phase Selector & 7-Day Schedule Grid -->
+            <div class="bg-maca-black border border-white/15 p-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 mb-6 border-b border-white/10">
+                    <p id="active-plan-note" class="text-xs text-slate-300">
+                        Ideal if you can currently swim 100m continuously and jog 15 minutes. Focus on easy aerobic consistency.
+                    </p>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <label for="phase-dropdown" class="text-[10px] font-display font-bold uppercase tracking-widest text-maca-cyan">Training Phase:</label>
+                        <select id="phase-dropdown" class="bg-[#12161D] border border-white/20 text-white text-xs font-display font-bold uppercase px-3 py-2 focus:outline-none focus:border-maca-cyan">
+                            <option value="0">Phase 1: Base &amp; Technique</option>
+                            <option value="1">Phase 2: Endurance &amp; Bricks</option>
+                            <option value="2">Phase 3: Race Pace Simulation</option>
+                            <option value="3">Phase 4: Taper &amp; Race Week</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="schedule-days-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-7 gap-3">
+                    <!-- Rendered dynamically -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 7. LIGHT OFF-WHITE SECTION: GUIDES ACCORDION & RACE CHECKLIST ==================== -->
+    <section id="guides-checklist" class="bg-maca-light text-maca-black py-20 lg:py-28 relative">
+        <div class="max-w-7xl mx-auto px-6 sm:px-10">
+            <!-- Top Part: 3 Elevated White Highlight Cards with Hollow Cyan Quotation Brackets -->
+            <div class="relative mb-20">
+                <!-- Hollow Cyan Bracket Accents matching reference -->
+                <div class="hidden md:block text-outline-cyan font-display font-black text-6xl leading-none select-none mb-2">&ldquo;</div>
+
+                <div class="grid md:grid-cols-3 gap-6">
+                    <!-- White Card 1: Nutrition Protocol -->
+                    <div class="bg-white p-7 shadow-sm border border-slate-200/80">
+                        <div class="text-center border-b border-slate-100 pb-4 mb-4">
+                            <h3 class="font-display font-extrabold text-base uppercase text-maca-black">Race-Day Nutrition</h3>
+                            <span class="font-display font-bold text-[10px] uppercase tracking-widest text-maca-cyan">Fueling Protocol</span>
+                        </div>
+                        <p class="text-xs text-maca-grayText leading-relaxed">
+                            Eat 1.5–2g of easily digested carbs per kg of bodyweight 2.5 hours pre-race (oats, banana, or toast). Treat the bike leg as your "rolling buffet" with 45–65g carbs/hr and 500–800mg sodium/hr so you start the run energized and cramp-free.
+                        </p>
+                    </div>
+
+                    <!-- White Card 2: Relief Exercises -->
+                    <div class="bg-white p-7 shadow-sm border border-slate-200/80">
+                        <div class="text-center border-b border-slate-100 pb-4 mb-4">
+                            <h3 class="font-display font-extrabold text-base uppercase text-maca-black">Relief &amp; Mobility</h3>
+                            <span class="font-display font-bold text-[10px] uppercase tracking-widest text-maca-cyan">Injury Prevention</span>
+                        </div>
+                        <p class="text-xs text-maca-grayText leading-relaxed">
+                            Undo aero bike posture with 90-second Couch Stretches for tight hip flexors, foam-roller thoracic extensions for upper-back breathing, lacrosse ball rear-delt release for swimmer's shoulder, and eccentric heel drops for resilient Achilles tendons.
+                        </p>
+                    </div>
+
+                    <!-- White Card 3: Gear Setup -->
+                    <div class="bg-white p-7 shadow-sm border border-slate-200/80">
+                        <div class="text-center border-b border-slate-100 pb-4 mb-4">
+                            <h3 class="font-display font-extrabold text-base uppercase text-maca-black">Smart Gear Setup</h3>
+                            <span class="font-display font-bold text-[10px] uppercase tracking-widest text-maca-cyan">Bikes, Shoes &amp; Swim</span>
+                        </div>
+                        <p class="text-xs text-maca-grayText leading-relaxed">
+                            Equip your running shoes with elastic lock laces to save 30 seconds in T2, wear an elastic race number belt to flip your bib from back (bike) to front (run), and match tinted vs. clear goggles to morning sunlight conditions.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="hidden md:block text-right text-outline-cyan font-display font-black text-6xl leading-none select-none mt-2">&rdquo;</div>
+            </div>
+
+            <!-- Bottom Part: Two-Column Layout (Left: Interactive Checklist | Right: "THE LATEST GUIDES." White Horizontal Bars) -->
+            <div class="grid lg:grid-cols-12 gap-12 items-start">
+                <!-- Left 5 Cols: Interactive Race-Day Gear Checklist -->
+                <div class="lg:col-span-5 bg-white p-6 sm:p-8 shadow-sm border border-slate-200">
+                    <div class="flex items-center justify-between border-b border-slate-200 pb-4 mb-5">
+                        <div>
+                            <span class="font-display font-bold text-[10px] uppercase tracking-widest text-maca-cyan block">Interactive Transition Bag</span>
+                            <h3 class="font-display font-black text-xl uppercase text-maca-black">Race-Day Checklist</h3>
+                        </div>
+                        <button id="clear-bag-btn" class="text-[10px] font-display font-bold uppercase tracking-wider text-slate-500 hover:text-maca-cyan">
+                            Reset
+                        </button>
+                    </div>
+
+                    <!-- Progress Meter -->
+                    <div class="mb-5">
+                        <div class="flex justify-between text-[11px] font-display font-bold uppercase mb-1.5">
+                            <span class="text-slate-600">Pack Progress</span>
+                            <span id="bag-progress-text" class="text-maca-cyan">0% (0/9)</span>
+                        </div>
+                        <div class="w-full h-2 bg-slate-100 overflow-hidden">
+                            <div id="bag-progress-fill" class="h-full bg-maca-cyan transition-all duration-300" style="width: 0%;"></div>
+                        </div>
+                    </div>
+
+                    <!-- Checklist Items -->
+                    <div class="space-y-2.5 text-xs font-medium text-slate-700" id="bag-checklist-items">
+                        <label class="flex items-center gap-3 cursor-pointer select-none py-1">
+                            <input type="checkbox" class="gear-check hidden">
+                            <span class="check-box w-4 h-4 border border-slate-300 flex items-center justify-center transition-colors"><svg class="w-3 h-3 text-white opacity-0" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span>
+                            <span class="check-label">Tri-Suit, Anti-Fog Goggles &amp; Race Swim Cap</span>
+                        </label>
+                        <label class="flex items-center gap-3 cursor-pointer select-none py-1">
+                            <input type="checkbox" class="gear-check hidden">
+                            <span class="check-box w-4 h-4 border border-slate-300 flex items-center justify-center transition-colors"><svg class="w-3 h-3 text-white opacity-0" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span>
+                            <span class="check-label">Anti-Chafe Balm (Neck, Underarms &amp; Ankles)</span>
+                        </label>
+                        <label class="flex items-center gap-3 cursor-pointer select-none py-1">
+                            <input type="checkbox" class="gear-check hidden">
+                            <span class="check-box w-4 h-4 border border-slate-300 flex items-center justify-center transition-colors"><svg class="w-3 h-3 text-white opacity-0" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span>
+                            <span class="check-label">Certified Bike Helmet (Must Buckle Before Touching Bike)</span>
+                        </label>
+                        <label class="flex items-center gap-3 cursor-pointer select-none py-1">
+                            <input type="checkbox" class="gear-check hidden">
+                            <span class="check-box w-4 h-4 border border-slate-300 flex items-center justify-center transition-colors"><svg class="w-3 h-3 text-white opacity-0" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span>
+                            <span class="check-label">Bike with Pumped Tires, Spare Tube &amp; CO2 Kit</span>
+                        </label>
+                        <label class="flex items-center gap-3 cursor-pointer select-none py-1">
+                            <input type="checkbox" class="gear-check hidden">
+                            <span class="check-box w-4 h-4 border border-slate-300 flex items-center justify-center transition-colors"><svg class="w-3 h-3 text-white opacity-0" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span>
+                            <span class="check-label">2 Bottles (Electrolyte Mix + Plain Water)</span>
+                        </label>
+                        <label class="flex items-center gap-3 cursor-pointer select-none py-1">
+                            <input type="checkbox" class="gear-check hidden">
+                            <span class="check-box w-4 h-4 border border-slate-300 flex items-center justify-center transition-colors"><svg class="w-3 h-3 text-white opacity-0" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span>
+                            <span class="check-label">Bright Transition Towel &amp; Cycling Shoes</span>
+                        </label>
+                        <label class="flex items-center gap-3 cursor-pointer select-none py-1">
+                            <input type="checkbox" class="gear-check hidden">
+                            <span class="check-box w-4 h-4 border border-slate-300 flex items-center justify-center transition-colors"><svg class="w-3 h-3 text-white opacity-0" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span>
+                            <span class="check-label">Running Shoes with Elastic Speed Laces</span>
+                        </label>
+                        <label class="flex items-center gap-3 cursor-pointer select-none py-1">
+                            <input type="checkbox" class="gear-check hidden">
+                            <span class="check-box w-4 h-4 border border-slate-300 flex items-center justify-center transition-colors"><svg class="w-3 h-3 text-white opacity-0" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span>
+                            <span class="check-label">Elastic Race Number Belt &amp; Energy Gels</span>
+                        </label>
+                        <label class="flex items-center gap-3 cursor-pointer select-none py-1">
+                            <input type="checkbox" class="gear-check hidden">
+                            <span class="check-box w-4 h-4 border border-slate-300 flex items-center justify-center transition-colors"><svg class="w-3 h-3 text-white opacity-0" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span>
+                            <span class="check-label">Photo ID, Timing Chip &amp; Charged GPS Watch</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Right 7 Cols: "THE LATEST GUIDES." Horizontal White Bars (Matches "THE LATEST NEWS." in Reference) -->
+                <div class="lg:col-span-7">
+                    <h3 class="font-display font-black text-2xl sm:text-3xl uppercase tracking-tight text-maca-black mb-6">
+                        THE LATEST <span class="text-maca-cyan">GUIDES.</span>
+                    </h3>
+
+                    <div class="space-y-3" id="latest-guides-bars">
+                        <!-- Accordion Bar 1 -->
+                        <div class="bg-white border border-slate-200 shadow-sm">
+                            <button class="guide-accordion-btn w-full px-6 py-4 text-left flex items-center justify-between gap-4 hover:bg-slate-50 transition-colors">
+                                <span class="font-display font-bold text-xs uppercase tracking-wider text-maca-black">
+                                    NUTRITION: HOW TO FUEL YOUR BIKE &amp; RUN WITHOUT STOMACH CRAMPS
+                                </span>
+                                <i class="fa-solid fa-plus text-maca-cyan text-xs"></i>
+                            </button>
+                            <div class="guide-accordion-panel hidden px-6 pb-5 text-xs text-maca-grayText leading-relaxed border-t border-slate-100 pt-3">
+                                <strong class="text-maca-black">48 Hours Pre-Race:</strong> Emphasize white rice, pasta, oats, and bananas while lowering high-fiber raw greens. <strong class="text-maca-black">During Race:</strong> Consume 45–65g of carbohydrates per hour on the bike via sports drink mix or chews, paired with 500–800mg sodium per liter of water. Never test new gels on race day.
+                            </div>
+                        </div>
+
+                        <!-- Accordion Bar 2 -->
+                        <div class="bg-white border border-slate-200 shadow-sm">
+                            <button class="guide-accordion-btn w-full px-6 py-4 text-left flex items-center justify-between gap-4 hover:bg-slate-50 transition-colors">
+                                <span class="font-display font-bold text-xs uppercase tracking-wider text-maca-black">
+                                    RELIEF EXERCISES: 10-MINUTE POST-RIDE HIP, SHOULDER &amp; CALF ROUTINE
+                                </span>
+                                <i class="fa-solid fa-plus text-maca-cyan text-xs"></i>
+                            </button>
+                            <div class="guide-accordion-panel hidden px-6 pb-5 text-xs text-maca-grayText leading-relaxed border-t border-slate-100 pt-3">
+                                <strong class="text-maca-black">1. Couch Stretch (90s/side):</strong> Releases tight hip flexors shortened by aero cycling. <strong class="text-maca-black">2. Thoracic Foam Roll Extensions (10 reps):</strong> Opens upper back posture for full lung expansion. <strong class="text-maca-black">3. Eccentric Heel Drops (3x12):</strong> Strengthens Achilles tendons and relieves post-run calf tightness.
+                            </div>
+                        </div>
+
+                        <!-- Accordion Bar 3 -->
+                        <div class="bg-white border border-slate-200 shadow-sm">
+                            <button class="guide-accordion-btn w-full px-6 py-4 text-left flex items-center justify-between gap-4 hover:bg-slate-50 transition-colors">
+                                <span class="font-display font-bold text-xs uppercase tracking-wider text-maca-black">
+                                    BIKES &amp; EQUIPMENT: ROAD BIKE VS. TRIATHLON TT BIKE BUYER'S BREAKDOWN
+                                </span>
+                                <i class="fa-solid fa-plus text-maca-cyan text-xs"></i>
+                            </button>
+                            <div class="guide-accordion-panel hidden px-6 pb-5 text-xs text-maca-grayText leading-relaxed border-t border-slate-100 pt-3">
+                                Beginners should start with an endurance or aero <strong class="text-maca-black">Road Bike</strong>—it handles safely in corners and climbs well. Adding <strong class="text-maca-black">clip-on aero bars</strong> unlocks 80% of TT bike aerodynamics at a fraction of the cost. Dedicated <strong class="text-maca-black">Tri/TT Bikes</strong> feature steeper 78° seat tubes that save your hamstrings for 70.3 and 140.6 runs.
+                            </div>
+                        </div>
+
+                        <!-- Accordion Bar 4 -->
+                        <div class="bg-white border border-slate-200 shadow-sm">
+                            <button class="guide-accordion-btn w-full px-6 py-4 text-left flex items-center justify-between gap-4 hover:bg-slate-50 transition-colors">
+                                <span class="font-display font-bold text-xs uppercase tracking-wider text-maca-black">
+                                    SHOES &amp; SWIM GEAR: ELASTIC LACES, WETSUIT BUOYANCY &amp; TINTED GOGGLES
+                                </span>
+                                <i class="fa-solid fa-plus text-maca-cyan text-xs"></i>
+                            </button>
+                            <div class="guide-accordion-panel hidden px-6 pb-5 text-xs text-maca-grayText leading-relaxed border-t border-slate-100 pt-3">
+                                <strong class="text-maca-black">Shoes:</strong> Install bungee speed laces in breathable running trainers for 3-second T2 transitions, and choose single-strap Velcro tri cycling shoes for fast T1 entry. <strong class="text-maca-black">Swim Gear:</strong> Use mirrored/polarized goggles for bright sunrise glare, clear lenses for overcast mornings, and neoprene wetsuits when water is below 24.5°C.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 8. CLEAN WHITE FOOTER: "JOIN OUR TEAM." (RPG REFERENCE STYLE) ==================== -->
+    <footer class="bg-white text-maca-black pt-16 pb-10 border-t border-slate-200">
+        <div class="max-w-6xl mx-auto px-6 sm:px-10">
+            <div class="grid md:grid-cols-12 gap-10 items-center pb-14 border-b border-slate-200">
+                <!-- Left Bold Black + Cyan CTA -->
+                <div class="md:col-span-6">
+                    <h2 class="font-display font-black text-3xl sm:text-4xl uppercase tracking-tight text-maca-black">
+                        JOIN OUR <span class="text-maca-cyan">TEAM.</span>
+                    </h2>
+                    <p class="text-xs sm:text-sm text-maca-grayText mt-2 max-w-sm leading-relaxed">
+                        Stay up to date with weekly brick workouts, nutrition calculators, relief mobility routines, and first-timer race guides from Maca Multisports.
+                    </p>
+                </div>
+
+                <!-- Right Minimalist Stacked Inputs + Cyan SIGN UP Button -->
+                <div class="md:col-span-6">
+                    <form id="team-signup-form" class="space-y-3">
+                        <input type="text" required placeholder="First Name*"
+                               class="w-full border border-slate-300 px-3.5 py-2.5 text-xs text-maca-black placeholder-slate-400 focus:outline-none focus:border-maca-cyan">
+                        <input type="text" required placeholder="Last Name*"
+                               class="w-full border border-slate-300 px-3.5 py-2.5 text-xs text-maca-black placeholder-slate-400 focus:outline-none focus:border-maca-cyan">
+                        <input type="email" required placeholder="Email*"
+                               class="w-full border border-slate-300 px-3.5 py-2.5 text-xs text-maca-black placeholder-slate-400 focus:outline-none focus:border-maca-cyan">
+                        <div class="flex items-center justify-between pt-1">
+                            <span id="team-signup-msg" class="text-xs font-semibold text-maca-cyan hidden">
+                                Welcome to Maca Multisports! Check your inbox for your Sprint Checklist.
+                            </span>
+                            <button type="submit" class="ml-auto bg-maca-cyan hover:bg-maca-cyanDark text-white font-display font-extrabold text-[11px] uppercase tracking-[0.18em] px-6 py-2.5 transition-colors">
+                                Sign Up
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Bottom Minimal Copyright & Wordmark -->
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-slate-500">
+                <div class="flex items-center gap-2">
+                    <span class="font-display font-black text-sm uppercase tracking-tight text-maca-black">
+                        MACA <span class="text-maca-cyan">MULTISPORTS</span>
+                    </span>
+                    <span>&bull; Swim. Bike. Run. Conquer.</span>
+                </div>
+                <p>&copy; 2026 Maca Multisports. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== MODAL FOR 6 GEAR & GUIDES CARDS ==================== -->
+    <div id="gear-detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+        <div class="bg-maca-black border border-maca-cyan max-w-xl w-full p-6 sm:p-8 relative shadow-2xl">
+            <button id="close-gear-modal" aria-label="Close Guide Modal" class="absolute top-5 right-5 w-8 h-8 bg-white/10 hover:bg-maca-cyan hover:text-maca-black text-white flex items-center justify-center transition-colors">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <span id="gear-modal-tag" class="inline-block bg-maca-cyan text-maca-black font-display font-extrabold text-[10px] uppercase tracking-widest px-2.5 py-1 mb-3">
+                Guide
+            </span>
+            <h3 id="gear-modal-title" class="font-display font-black text-2xl sm:text-3xl uppercase text-white mb-4">
+                Guide Title
+            </h3>
+            <div id="gear-modal-content" class="space-y-3 text-xs sm:text-sm text-slate-300 leading-relaxed">
+                <!-- Populated dynamically -->
+            </div>
+            <div class="mt-6 pt-4 border-t border-white/10 flex justify-end">
+                <button id="confirm-gear-modal" class="bg-maca-cyan hover:bg-white text-maca-black font-display font-extrabold text-xs uppercase tracking-widest px-6 py-2.5 transition-colors">
+                    Done Reading
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== INTERACTIVE SCRIPT ==================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Mobile Navigation Drawer
+            const navToggle = document.getElementById('mobile-nav-toggle');
+            const navDrawer = document.getElementById('mobile-nav-drawer');
+            navToggle.addEventListener('click', () => navDrawer.classList.toggle('hidden'));
+            document.querySelectorAll('.mobile-nav-link').forEach(link => {
+                link.addEventListener('click', () => navDrawer.classList.add('hidden'));
+            });
+
+            // 2. Interactive Distance Switcher in "WHAT IS TRIATHLON."
+            const distanceData = {
+                sprint: {
+                    swim: '750 M', bike: '20 KM', run: '5 KM',
+                    badge: 'Best For First-Timers',
+                    desc: '<strong class="text-white">Sprint Distance (1h 10m – 1h 45m):</strong> Fast, approachable, and achievable in 8 weeks. Any roadworthy bicycle works—no aero gear needed.'
+                },
+                olympic: {
+                    swim: '1.5 KM', bike: '40 KM', run: '10 KM',
+                    badge: 'Olympic Standard',
+                    desc: '<strong class="text-white">Olympic Distance (2h 15m – 3h 15m):</strong> The classic international standard. Demands steady pacing, brick workouts, and active bike-leg hydration.'
+                },
+                half: {
+                    swim: '1.9 KM', bike: '90 KM', run: '21.1 KM',
+                    badge: '70.3 Endurance',
+                    desc: '<strong class="text-white">Half Distance / 70.3 (4h 30m – 7h 00m):</strong> Totaling 70.3 miles, athletes optimize bike aerodynamics and consume 60–80g of carbs per hour.'
+                },
+                full: {
+                    swim: '3.8 KM', bike: '180 KM', run: '42.2 KM',
+                    badge: '140.6 Ultimate',
+                    desc: '<strong class="text-white">Full Distance / 140.6 (9h 30m – 16h 30m):</strong> The pinnacle of single-day endurance sports, requiring months of aerobic base building and gut training.'
+                }
+            };
+
+            document.querySelectorAll('.dist-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.dist-btn').forEach(b => {
+                        b.classList.remove('bg-maca-cyan', 'text-maca-black', 'font-extrabold');
+                        b.classList.add('bg-white/5', 'text-slate-300', 'border', 'border-white/15', 'font-bold');
+                    });
+                    btn.classList.add('bg-maca-cyan', 'text-maca-black', 'font-extrabold');
+                    btn.classList.remove('bg-white/5', 'text-slate-300', 'border', 'border-white/15', 'font-bold');
+
+                    const info = distanceData[btn.dataset.dist];
+                    document.getElementById('metric-swim').textContent = info.swim;
+                    document.getElementById('metric-bike').textContent = info.bike;
+                    document.getElementById('metric-run').textContent = info.run;
+                    document.getElementById('dist-badge-label').textContent = info.badge;
+                    document.getElementById('metric-desc').innerHTML = info.desc;
+                });
+            });
+
+            // 3. 6-Card Gear & Guides Modal Data
+            const guideModalDetails = {
+                nutrition: {
+                    tag: 'Nutrition & Hydration Guide',
+                    title: 'Race-Week Carb Loading & In-Race Fueling',
+                    body: `
+                        <p><strong class="text-white">Pre-Race Carb Loading (48 Hours Out):</strong> Increase easily digestible carbohydrates (white rice, pasta, oats, bananas) while lowering high-fiber raw vegetables and heavy fats to prevent GI distress.</p>
+                        <p><strong class="text-white">Race Morning Breakfast (2.5 Hours Prior):</strong> Aim for 1.5–2g carbs per kg of bodyweight (e.g., oatmeal with honey &amp; banana) plus 500ml of sodium electrolyte fluid.</p>
+                        <p><strong class="text-white">On-Course Fueling:</strong> Consume 45–65g carbs/hr during the bike leg via sports drinks, chews, or gels, paired with 500–800mg sodium per liter of sweat lost.</p>
+                    `
+                },
+                relief: {
+                    tag: 'Relief Exercises & Mobility',
+                    title: 'Post-Ride & Run Recovery Drills',
+                    body: `
+                        <p><strong class="text-white">1. Couch Stretch (90s Each Side):</strong> Immediately lengthens tight hip flexors shortened by holding an aerodynamic cycling tuck.</p>
+                        <p><strong class="text-white">2. Foam Roller Thoracic Extensions (10 Reps):</strong> Reverses upper-back rounding so your ribcage expands fully on the run.</p>
+                        <p><strong class="text-white">3. Lacrosse Ball Rear-Delt Release (60s/side):</strong> Relieves rotator cuff tension after open-water freestyle swimming.</p>
+                        <p><strong class="text-white">4. Eccentric Step Heel Drops (3x12):</strong> Strengthens Achilles tendons and prevents plantar fasciitis.</p>
+                    `
+                },
+                bikes: {
+                    tag: 'Bikes & Aerodynamics',
+                    title: 'Choosing & Prepping Your Triathlon Bike',
+                    body: `
+                        <p><strong class="text-white">Road Bike (Best For Beginners):</strong> Nimble handling, great for climbing and group rides. Adding <strong class="text-maca-cyan">clip-on aero bars</strong> delivers ~80% of the aerodynamic savings of a TT bike.</p>
+                        <p><strong class="text-white">Triathlon / Time-Trial (TT) Bike:</strong> Features a steeper 76°–78° seat tube angle that opens your hip angle and preserves running muscles for 70.3 and 140.6 races.</p>
+                        <p><strong class="text-white">Mandatory Saddlebag Kit:</strong> 2 spare inner tubes (matching valve length), 2 tire levers, CO2 inflator + cartridges, and a mini multi-tool.</p>
+                    `
+                },
+                shoes: {
+                    tag: 'Running & Cycling Footwear',
+                    title: 'Fast-Transition Shoes & Elastic Speed Laces',
+                    body: `
+                        <p><strong class="text-white">Elastic Lock Laces:</strong> Replace standard shoelaces with bungee speed laces so you can slip into your running shoes in under 3 seconds in T2.</p>
+                        <p><strong class="text-white">Drainage &amp; Cushioning:</strong> Pick lightweight, breathable trainers with responsive foam to protect tired post-bike legs. Dust the interior with anti-chafe balm if racing sockless.</p>
+                        <p><strong class="text-white">Tri Cycling Shoes:</strong> Feature a single wide reverse-Velcro strap and large rear heel loops for rapid T1 entry.</p>
+                    `
+                },
+                swim: {
+                    tag: 'Open Water Swim Gear',
+                    title: 'Wetsuits, Goggles & Safety Tow Buoys',
+                    body: `
+                        <p><strong class="text-white">Open-Water Goggles:</strong> Choose wide-vision soft silicone gaskets. Use <strong class="text-maca-cyan">mirrored/polarized lenses</strong> for bright sunrise sun glare and <strong class="text-maca-cyan">clear/amber lenses</strong> for overcast mornings.</p>
+                        <p><strong class="text-white">Neoprene Wetsuits:</strong> Legal when water is below 24.5°C (76.1°F). Wetsuits add thermal warmth and lift your hips, reducing drag by up to 10%.</p>
+                        <p><strong class="text-white">Training Tools:</strong> Use a bright orange inflatable swim buoy for open-water visibility, plus a pool pull buoy to refine upper-body stroke mechanics.</p>
+                    `
+                },
+                equipment: {
+                    tag: 'Essential Race Equipment',
+                    title: 'Tri-Suits, Race Belts, Helmets & GPS Watches',
+                    body: `
+                        <p><strong class="text-white">The Tri-Suit:</strong> Worn from swim start to finish line—features quick-drying fabric and a thin cycling chamois pad that never feels bulky while running.</p>
+                        <p><strong class="text-white">Elastic Race Number Belt:</strong> Pin your race bib once; wear it on your back during the bike and spin it to your front for the run.</p>
+                        <p><strong class="text-white">Helmet &amp; Watch Rules:</strong> Always buckle your helmet strap BEFORE touching your bike in T1. Use a multisport watch with dedicated Triathlon Mode to log Swim, T1, Bike, T2, and Run splits.</p>
+                    `
+                }
+            };
+
+            const gearModal = document.getElementById('gear-detail-modal');
+            document.querySelectorAll('.guide-card-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const data = guideModalDetails[btn.dataset.guide];
+                    document.getElementById('gear-modal-tag').textContent = data.tag;
+                    document.getElementById('gear-modal-title').textContent = data.title;
+                    document.getElementById('gear-modal-content').innerHTML = data.body;
+                    gearModal.classList.remove('hidden');
+                    gearModal.classList.add('flex');
+                });
+            });
+
+            function closeGearModal() {
+                gearModal.classList.add('hidden');
+                gearModal.classList.remove('flex');
+            }
+            document.getElementById('close-gear-modal').addEventListener('click', closeGearModal);
+            document.getElementById('confirm-gear-modal').addEventListener('click', closeGearModal);
+            gearModal.addEventListener('click', (e) => {
+                if (e.target === gearModal) closeGearModal();
+            });
+
+            // 4. First-Timer Training Plan Schedule Renderer
+            const plans = {
+                sprint: {
+                    note: 'Ideal if you can currently swim 100m continuously and jog 15 minutes. Focus on easy aerobic consistency.',
+                    phases: [
+                        [
+                            { day: 'MON', title: 'Rest & Mobility', desc: '15 min foam roll & hip stretches' },
+                            { day: 'TUE', title: 'Swim 400m', desc: '8x50m easy freestyle, 20s rest' },
+                            { day: 'WED', title: 'Run 20 min', desc: 'Conversational aerobic jog' },
+                            { day: 'THU', title: 'Bike 30 min', desc: 'Smooth cadence (85–90 rpm)' },
+                            { day: 'FRI', title: 'Rest Day', desc: 'Hydrate & full recovery' },
+                            { day: 'SAT', title: 'Mini Brick', desc: '25 min Bike + 10 min Run' },
+                            { day: 'SUN', title: 'Swim 500m', desc: 'Relaxed bilateral breathing' }
+                        ],
+                        [
+                            { day: 'MON', title: 'Rest & Core', desc: 'Planks, glute bridges & calves' },
+                            { day: 'TUE', title: 'Swim 650m', desc: '4x100m steady + 250m continuous' },
+                            { day: 'WED', title: 'Run 30 min', desc: 'Include 4x30s brisk strides' },
+                            { day: 'THU', title: 'Bike 45 min', desc: 'Practice drinking from bottle' },
+                            { day: 'FRI', title: 'Rest Day', desc: 'Full muscle recovery' },
+                            { day: 'SAT', title: 'Brick Session', desc: '40 min Bike + 15 min Run' },
+                            { day: 'SUN', title: 'Swim 750m', desc: 'Practice buoy sighting' }
+                        ],
+                        [
+                            { day: 'MON', title: 'Relief Routine', desc: 'Couch stretch & thoracic roll' },
+                            { day: 'TUE', title: 'Swim 850m', desc: 'Full 750m race distance steady' },
+                            { day: 'WED', title: 'Run 35 min', desc: '15 min at goal 5K race pace' },
+                            { day: 'THU', title: 'Bike 50 min', desc: 'Cornering & gear shifting' },
+                            { day: 'FRI', title: 'Rest Day', desc: 'Check transition bag checklist' },
+                            { day: 'SAT', title: 'Race Sim Brick', desc: '20km Bike + T2 + 3km Run' },
+                            { day: 'SUN', title: 'Open Water', desc: '500m swim with buddy/buoy' }
+                        ],
+                        [
+                            { day: 'MON', title: 'Rest Day', desc: '8+ hours sleep priority' },
+                            { day: 'TUE', title: 'Swim 400m', desc: 'Easy loosen-up, zero fatigue' },
+                            { day: 'WED', title: 'Bike 25 min', desc: 'Light spin + 3x1 min pickups' },
+                            { day: 'THU', title: 'Run 15 min', desc: 'Easy shakeout jog' },
+                            { day: 'FRI', title: 'Pack Gear', desc: 'Pump tires & prep race belt' },
+                            { day: 'SAT', title: 'Packet Pickup', desc: 'Collect chip & carb dinner' },
+                            { day: 'SUN', title: 'RACE DAY!', desc: '750m Swim • 20km Bike • 5km Run' }
+                        ]
+                    ]
+                },
+                olympic: {
+                    note: '12-week build for 1.5km Swim, 40km Bike, and 10km Run with structured brick sessions and 60g/hr fueling practice.',
+                    phases: [
+                        [
+                            { day: 'MON', title: 'Rest & Mobility', desc: '20 min hip & shoulder relief' },
+                            { day: 'TUE', title: 'Swim 1,000m', desc: '10x100m focusing on catch' },
+                            { day: 'WED', title: 'Run 40 min', desc: 'Zone 2 aerobic endurance' },
+                            { day: 'THU', title: 'Bike 50 min', desc: 'Steady spin + core stability' },
+                            { day: 'FRI', title: 'Rest Day', desc: 'Foam roll quads & calves' },
+                            { day: 'SAT', title: 'Brick Workout', desc: '60 min Bike + 15 min Run' },
+                            { day: 'SUN', title: 'Swim 1,200m', desc: 'Continuous aerobic swim' }
+                        ],
+                        [
+                            { day: 'MON', title: 'Relief Drills', desc: 'Active recovery & stretching' },
+                            { day: 'TUE', title: 'Swim 1,400m', desc: '3x400m at Olympic pace' },
+                            { day: 'WED', title: 'Run 50 min', desc: '3x8 min tempo intervals' },
+                            { day: 'THU', title: 'Bike 70 min', desc: 'Test 60g/hr race nutrition' },
+                            { day: 'FRI', title: 'Rest Day', desc: 'Hydration & electrolytes' },
+                            { day: 'SAT', title: 'Long Brick', desc: '35km Bike + 25 min Run' },
+                            { day: 'SUN', title: 'Open Water', desc: '1,500m buoy sighting swim' }
+                        ],
+                        [
+                            { day: 'MON', title: 'Rest Day', desc: 'Complete physical reset' },
+                            { day: 'TUE', title: 'Swim 1,600m', desc: 'Fast start + 1,500m steady' },
+                            { day: 'WED', title: 'Run 60 min', desc: 'Full 10km confidence run' },
+                            { day: 'THU', title: 'Bike 80 min', desc: 'Aero holds & hill climbs' },
+                            { day: 'FRI', title: 'Rest Day', desc: 'Inspect tires & brake pads' },
+                            { day: 'SAT', title: 'Peak Brick', desc: '40km Bike + T2 + 5km Run' },
+                            { day: 'SUN', title: 'Swim 800m', desc: 'Easy recovery swim' }
+                        ],
+                        [
+                            { day: 'MON', title: 'Rest Day', desc: 'Taper begins—stay fresh' },
+                            { day: 'TUE', title: 'Swim 750m', desc: 'Crisp stroke mechanics' },
+                            { day: 'WED', title: 'Bike 35 min', desc: 'Light spin + 3x90s efforts' },
+                            { day: 'THU', title: 'Run 20 min', desc: 'Shakeout + speed lace check' },
+                            { day: 'FRI', title: 'Carb Load', desc: 'Increase carbs & electrolytes' },
+                            { day: 'SAT', title: 'Bike Check-In', desc: 'Rack bike & walk transition' },
+                            { day: 'SUN', title: 'RACE DAY!', desc: '1.5km Swim • 40km Bike • 10km Run' }
+                        ]
+                    ]
+                }
+            };
+
+            let currentPlanType = 'sprint';
+            const phaseDropdown = document.getElementById('phase-dropdown');
+            const scheduleGrid = document.getElementById('schedule-days-grid');
+
+            function renderSchedule() {
+                const activePlan = plans[currentPlanType];
+                document.getElementById('active-plan-note').textContent = activePlan.note;
+                const days = activePlan.phases[parseInt(phaseDropdown.value, 10)];
+
+                scheduleGrid.innerHTML = days.map(d => {
+                    const isRace = d.title.includes('RACE');
+                    const boxStyle = isRace
+                        ? 'bg-maca-cyan text-maca-black border-maca-cyan'
+                        : 'bg-[#12161D] text-white border-white/10';
+                    const dayStyle = isRace ? 'text-maca-black' : 'text-maca-cyan';
+                    const descStyle = isRace ? 'text-maca-black/90 font-semibold' : 'text-slate-400';
+
+                    return `
+                        <div class="border ${boxStyle} p-4 flex flex-col justify-between">
+                            <div>
+                                <span class="font-display font-extrabold text-[10px] uppercase tracking-widest ${dayStyle} block mb-1">${d.day}</span>
+                                <h4 class="font-display font-black text-sm uppercase leading-snug mb-2">${d.title}</h4>
+                            </div>
+                            <p class="text-[11px] ${descStyle} leading-relaxed">${d.desc}</p>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            const btnSprint = document.getElementById('select-sprint-plan');
+            const btnOlympic = document.getElementById('select-olympic-plan');
+
+            btnSprint.addEventListener('click', () => {
+                currentPlanType = 'sprint';
+                btnSprint.className = 'plan-switch-btn bg-maca-cyan text-maca-black font-display font-extrabold text-xs uppercase tracking-wider px-5 py-3 transition-colors';
+                btnOlympic.className = 'plan-switch-btn bg-white/5 text-white border border-white/20 hover:border-maca-cyan font-display font-bold text-xs uppercase tracking-wider px-5 py-3 transition-colors';
+                renderSchedule();
+            });
+
+            btnOlympic.addEventListener('click', () => {
+                currentPlanType = 'olympic';
+                btnOlympic.className = 'plan-switch-btn bg-maca-cyan text-maca-black font-display font-extrabold text-xs uppercase tracking-wider px-5 py-3 transition-colors';
+                btnSprint.className = 'plan-switch-btn bg-white/5 text-white border border-white/20 hover:border-maca-cyan font-display font-bold text-xs uppercase tracking-wider px-5 py-3 transition-colors';
+                renderSchedule();
+            });
+
+            phaseDropdown.addEventListener('change', renderSchedule);
+            renderSchedule();
+
+            // 5. Fueling Calculator Logic
+            const durInput = document.getElementById('race-duration-input');
+            const heatSelect = document.getElementById('heat-level-select');
+            function recalcFueling() {
+                const hrs = Math.max(0.5, parseFloat(durInput.value) || 1.5);
+                const sweatMl = parseInt(heatSelect.value, 10);
+                const carbsLow = Math.round(hrs * 45);
+                const carbsHigh = Math.round(hrs * 65);
+                const fluids = Math.round(hrs * sweatMl);
+                document.getElementById('output-carbs').textContent = `${carbsLow}g – ${carbsHigh}g`;
+                document.getElementById('output-fluids').textContent = `${fluids.toLocaleString()} ml`;
+            }
+            durInput.addEventListener('input', recalcFueling);
+            heatSelect.addEventListener('change', recalcFueling);
+            recalcFueling();
+
+            // 6. Interactive Race Checklist
+            const gearChecks = document.querySelectorAll('.gear-check');
+            const bagProgressText = document.getElementById('bag-progress-text');
+            const bagProgressFill = document.getElementById('bag-progress-fill');
+
+            function updateBagProgress() {
+                const total = gearChecks.length;
+                const done = Array.from(gearChecks).filter(c => c.checked).length;
+                const pct = Math.round((done / total) * 100);
+                bagProgressText.textContent = `${pct}% (${done}/${total})`;
+                bagProgressFill.style.width = `${pct}%`;
+            }
+            gearChecks.forEach(c => c.addEventListener('change', updateBagProgress));
+            document.getElementById('clear-bag-btn').addEventListener('click', () => {
+                gearChecks.forEach(c => c.checked = false);
+                updateBagProgress();
+            });
+
+            // 7. Accordion Bars in "THE LATEST GUIDES."
+            document.querySelectorAll('.guide-accordion-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const panel = btn.nextElementSibling;
+                    const icon = btn.querySelector('i');
+                    panel.classList.toggle('hidden');
+                    icon.classList.toggle('fa-plus');
+                    icon.classList.toggle('fa-minus');
+                });
+            });
+
+            // 8. Footer "JOIN OUR TEAM." Form
+            document.getElementById('team-signup-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                e.target.reset();
+                document.getElementById('team-signup-msg').classList.remove('hidden');
+            });
+        });
+    </script>
+</body>
+</html>
